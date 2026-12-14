@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BINRA — bin liquidity for Robinhood Chain</title>
+<meta name="description" content="BINRA is a dynamic liquidity exchange for tokenized stocks on Robinhood Chain: price bins, zero-slippage trades inside a bin, volatility-aware fees and on-chain limit orders.">
+<meta name="theme-color" content="#05070a">
+<meta property="og:title" content="BINRA — bin liquidity for Robinhood Chain">
+<meta property="og:description" content="Trade and provide liquidity for tokenized stocks, bin by bin.">
+<meta property="og:image" content="https://binra.xyz/og.png">
+<meta property="og:url" content="https://binra.xyz/">
+<link rel="canonical" href="https://binra.xyz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/" aria-label="BINRA home">
+      <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#0d1219" stroke="#26313d" stroke-width="1.2"/><rect x="13" y="32" width="6" height="18" rx="2" fill="#36f1b0" opacity=".75"/><rect x="21.5" y="23" width="6" height="27" rx="2" fill="#36f1b0"/><rect x="30" y="13" width="6" height="37" rx="2" fill="#f4f7fa"/><rect x="38.5" y="20" width="6" height="30" rx="2" fill="#7aa8ff"/><rect x="47" y="29" width="6" height="21" rx="2" fill="#7aa8ff" opacity=".75"/></svg>
+      <span>BINRA</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/swap">Swap</a><a href="#/pools">Pools</a><a href="#/create">Create</a><a href="#/portfolio">Portfolio</a><a href="#/bot" data-need="bot">Bot</a><a href="#/docs">Docs</a>
+    </nav>
+    <div class="top-r">
+      <span class="net" id="net"><i></i><span>Robinhood Chain</span></span>
+      <button class="btn pri" id="wallet">Connect</button>
+    </div>
+  </div>
+</header>
+<nav class="tabbar" id="tabbar"><a href="#/swap">Swap</a><a href="#/pools">Pools</a><a href="#/create">Create</a><a href="#/portfolio">Portfolio</a><a href="#/docs">Docs</a></nav>
+
+<main id="view"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="#/"><span>BINRA</span></a><p class="mut">Bin liquidity for tokenized stocks on Robinhood Chain.</p></div>
+      <div><h4>Product</h4><a href="#/swap">Swap</a><a href="#/pools">Pools</a><a href="#/create">Create a pool</a><a href="#/portfolio">Portfolio</a></div>
+      <div><h4>Build</h4><a href="#/docs">Docs</a><a href="#/agents" data-need="mcp">Agents API</a><a href="#/docs/contracts">Contracts</a><a href="#/bot" data-need="bot">Telegram bot</a></div>
+      <div><h4>Network</h4><a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">Blockscout</a><a href="#/docs/risks">Risks</a><a href="#/terms">Terms</a></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">BINRA</div>
+    <p class="mut small">Pool, router, quoter and factory: Liquidity Book v2.2 by LFJ, MIT license. Stock tokens are issued by Robinhood, not BINRA.</p>
+  </div>
+</footer>
+<div id="layer"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
