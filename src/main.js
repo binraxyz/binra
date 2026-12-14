@@ -57,6 +57,16 @@ function chooseWallet() {
 }
 
 $('#wallet').addEventListener('click', chooseWallet);
+// Accept a decimal comma (0,001) in every number field: turn it into a dot before any handler reads it.
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (!(el instanceof HTMLInputElement) || el.inputMode !== 'decimal' || !/[,\s]/.test(el.value)) return;
+  const pos = el.selectionStart;
+  let v = el.value.replace(/\s/g, '');
+  v = v.includes('.') ? v.replace(/,/g, '') : v.replace(/,/g, '.'); // 1,444.5 -> 1444.5 ; 0,001 -> 0.001
+  el.value = v;
+  try { el.setSelectionRange(pos, pos); } catch {}
+}, true);
 document.addEventListener('click', (e) => { if (e.target.closest('[data-connect]')) { e.preventDefault(); chooseWallet(); } });
 K.onAccount(paintWallet);
 window.addEventListener('hashchange', route);
