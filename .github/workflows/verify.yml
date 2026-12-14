@@ -1,0 +1,16 @@
+name: Verify contracts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['contracts/verify/**', '.github/workflows/verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash contracts/verify/verify.sh
+        env:
+          ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
