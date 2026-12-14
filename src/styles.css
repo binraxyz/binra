@@ -51,6 +51,11 @@ img,svg,canvas{display:block}
 .net i{width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 10px var(--y)}
 .net.off i{background:var(--warn);box-shadow:0 0 10px var(--warn)}
 #wallet{min-height:42px}
+.xbtn{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:linear-gradient(180deg,#141b24,#0e131a);transition:border-color .15s,transform .15s,box-shadow .2s}
+.xbtn:hover{border-color:#36f1b066;transform:translateY(-1px);box-shadow:0 8px 24px -10px #36f1b088}
+.xbtn svg rect{transition:transform .25s}
+.xbtn:hover svg{transform:rotate(90deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.xbtn svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .tabbar{display:none}
 @media(max-width:900px){.nav,.net span{display:none}.top-in{justify-content:space-between}.tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;justify-content:space-around;background:rgba(10,14,19,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.tabbar a{padding:10px 8px;color:var(--mut);font-size:14px;font-weight:500}.tabbar a.on{color:var(--y)}body{padding-bottom:70px}}
 
