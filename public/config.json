@@ -1,0 +1,23 @@
+{
+ "chainId": 4663,
+ "chainName": "Robinhood Chain",
+ "rpcUrl": "https://rpc.mainnet.chain.robinhood.com",
+ "explorer": "https://robin.etherscan.io",
+ "contracts": {
+  "factory": "0x01c12df0e04f7fe8824c011c824f6f3360919edc",
+  "router": "0x4e7f382891eff406185f4ba358a95f97a4dd4d4c",
+  "quoter": "0x4bcf110ebd0620e9064ee4545677b2310ae76634",
+  "lens": "0x79900f7644f11ef73507f97dca572304a26aa1e3",
+  "limitOrders": "0x07318a1c6a5db363a1690c379a85f90d4b355e1f",
+  "pairImplementation": "0xd1ac8c50ed8767d5dffa9934d2d912374dfec09f",
+  "weth": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"
+ },
+ "owner": "0x3BDB59518E344D0272F9439640733b65bC46250E",
+ "feeRecipient": "0x3BDB59518E344D0272F9439640733b65bC46250E",
+ "startBlock": 138041195,
+ "telegramBot": "",
+ "mcpUrl": "",
+ "slippageBps": 50,
+ "protocolSharePct": 5
+}
