@@ -14,8 +14,9 @@ submit() { # $1 api url, $2 extra key param
       --data-urlencode "contractname=$(jq -r .contract <<<"$c")" --data-urlencode "compilerversion=$COMPILER" \
       --data-urlencode "constructorArguements=$(jq -r .constructorArgs <<<"$c")" --data-urlencode "licenseType=3" \
       --data-urlencode "sourceCode@$(jq -r .input <<<"$c")")
+    if ! jq -e . >/dev/null 2>&1 <<<"$res"; then echo "$name: the explorer did not answer with JSON (bot protection?), skipped"; continue; fi
     echo "$name $addr -> $res"
-    guid=$(jq -r '.result // empty' <<<"$res" 2>/dev/null)
+    guid=$(jq -r '.result // empty' <<<"$res")
     for i in 1 2 3 4 5 6; do
       sleep 10
       st=$(curl -s -G "$api" --data-urlencode module=contract --data-urlencode action=checkverifystatus --data-urlencode "guid=$guid" ${key:+--data-urlencode "apikey=$key"})
@@ -24,5 +25,5 @@ submit() { # $1 api url, $2 extra key param
     done
   done
 }
+if [ -n "${ETHERSCAN_API_KEY:-}" ]; then echo "== Etherscan (robin.etherscan.io)"; submit "https://api.etherscan.io/v2/api?chainid=4663" "$ETHERSCAN_API_KEY"; else echo "== Etherscan skipped: add the ETHERSCAN_API_KEY repository secret"; fi
 echo "== Blockscout"; submit "https://robinhoodchain.blockscout.com/api" ""
-if [ -n "${ETHERSCAN_API_KEY:-}" ]; then echo "== Etherscan"; submit "https://api.etherscan.io/v2/api?chainid=4663" "$ETHERSCAN_API_KEY"; else echo "== Etherscan skipped: add the ETHERSCAN_API_KEY repository secret"; fi
