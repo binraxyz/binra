@@ -164,6 +164,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .foot-grid a:not(.brand){display:block;padding:5px 0;color:var(--ink2);font-size:15px}
 .foot-grid a:hover{color:var(--ink)}
 @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-grid a.social{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1px solid var(--line2);font-size:14px}
+.foot-grid a.social:hover{border-color:#3a4859}
+.foot-bot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.foot-bot span:nth-child(2){flex:1;min-width:240px}
+.foot-bot a{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);color:var(--ink2)}
+.foot-bot a:hover{color:var(--ink);border-color:#3a4859}
 .wordmark{font-weight:800;font-size:clamp(90px,22vw,330px);line-height:.8;letter-spacing:-.06em;margin:48px 0 26px;background:linear-gradient(180deg,#1b232d,#05070a 92%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
