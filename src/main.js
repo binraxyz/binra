@@ -13,6 +13,7 @@ const routes = { '': home, swap, pools, pool, create, portfolio, docs, bot, agen
 
 async function route() {
   const [name = '', arg] = location.hash.replace(/^#\/?/, '').split('/');
+  if (name === 'docs') { location.replace(`/docs/${arg ? `#${arg}` : ''}`); return; }
   const off = (name === 'bot' && !K.cfg.telegramBot) || (name === 'agents' && !K.cfg.mcpUrl);
   const fn = off ? home : routes[name] || home;
   $$('#nav a, #tabbar a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#/${name}` || (name === 'pool' && a.getAttribute('href') === '#/pools')));
@@ -63,9 +64,6 @@ window.addEventListener('hashchange', route);
 await K.boot();
 $$('[data-need=bot]').forEach((a) => { a.hidden = !K.cfg.telegramBot; });
 $$('[data-need=mcp]').forEach((a) => { a.hidden = !K.cfg.mcpUrl; });
-$('#net').classList.toggle('off', !K.live());
-$('#net').title = K.live() ? `${K.cfg.chainName} · chain ${K.cfg.chainId}` : 'Contracts not deployed on this network yet';
-$('#net span').textContent = K.cfg.chainName;
 route();
 
 // reconnect silently if the wallet already authorised this site
